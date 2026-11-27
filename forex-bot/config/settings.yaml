@@ -1,0 +1,78 @@
+# Forex Trading Bot Configuration
+
+# MetaTrader 5 Connection
+mt5:
+  login: ${MT5_LOGIN}           # Your MT5 account number
+  password: ${MT5_PASSWORD}     # Your MT5 password
+  server: ${MT5_SERVER}         # Your broker's server name (e.g., "MetaQuotes-Demo")
+  path: ${MT5_PATH}             # Optional: path to terminal64.exe if not in default location
+
+# Trading Parameters
+trading:
+  symbols:
+    - "EURUSD"
+    - "GBPUSD"
+    - "USDJPY"
+    - "AUDUSD"
+    - "USDCAD"
+    - "NZDUSD"
+    - "EURGBP"
+    - "EURJPY"
+  timeframes:
+    - "M15"    # 15-minute
+    - "H1"     # 1-hour
+    - "H4"     # 4-hour
+  primary_timeframe: "H1"
+  max_spread_pips: 3.0
+
+# Risk Management
+risk:
+  account_risk_per_trade: 0.02    # 2% of account per trade
+  max_daily_risk: 0.06            # 6% max daily drawdown
+  max_open_trades: 5
+  risk_reward_ratio: 2.0          # Minimum 1:2 risk:reward
+
+# Technical Indicators
+indicators:
+  rsi:
+    period: 14
+    oversold: 30
+    overbought: 70
+  macd:
+    fast: 12
+    slow: 26
+    signal: 9
+  ma_fast:
+    period: 20
+    type: "EMA"
+  ma_slow:
+    period: 50
+    type: "EMA"
+  ma_trend:
+    period: 200
+    type: "EMA"
+  atr:
+    period: 14
+    multiplier_sl: 1.5
+    multiplier_tp: 3.0
+
+# Signal Generation
+signals:
+  min_confluence_score: 3         # Minimum score to generate signal (out of 5)
+  cooldown_minutes: 60            # Min time between signals on same symbol
+  require_trend_alignment: true   # Must align with higher timeframe trend
+
+# Backtesting
+backtest:
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  initial_balance: 10000
+  commission_per_lot: 7.0         # $7 per round trip per lot
+  slippage_pips: 0.5
+
+# Dashboard
+dashboard:
+  host: "0.0.0.0"
+  port: 8000
+  ws_port: 8001
+  update_interval_seconds: 5
